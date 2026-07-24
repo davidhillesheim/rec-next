@@ -1,0 +1,33 @@
+import { Inter, Roboto_Mono } from "next/font/google";
+import "./globals.css";
+import Header from "./components/header/Header";
+import Footer from "./components/footer/Footer";
+
+const interSans = Inter({
+  variable: "--font-inter-sans",
+  subsets: ["latin"],
+});
+
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
+  subsets: ["latin"],
+});
+
+export const metadata = {
+  title: "WEG Almoxarifado"
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${robotoMono.variable} ${interSans.variable} h-full antialiased`}
+    >
+      <body className="min-h-screen bg-zinc-100 text-zinc-900">
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
